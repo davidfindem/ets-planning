@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rachel MCP · Sprint Planning 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2044;
+    --navy-mid: #1a3560;
+    --teal: #0891b2;
+    --teal-light: #22d3ee;
+    --mint: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #7c3aed;
+    --white: #ffffff;
+    --off: #f0f4f8;
+    --muted: #b8c8d8;
+    --text: #1e293b;
+    --border: #e2e8f0;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 220px;
+    height: 100vh;
+    background: #0a1628;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    padding: 0 24px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .sidebar-logo .wordmark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .sidebar-logo .sub {
+    font-size: 11px;
+    color: var(--teal-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .nav-section {
+    padding: 20px 0 0;
+    flex: 1;
+  }
+
+  .nav-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0 24px 10px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+  }
+
+  .nav-item:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+  .nav-item.active { color: var(--teal-light); border-left-color: var(--teal-light); background: rgba(34,211,238,0.06); }
+
+  .nav-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer {
+    padding: 20px 24px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    margin-left: 220px;
+    min-height: 100vh;
+  }
+
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    padding: 48px 52px 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(8,145,178,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .page-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--teal-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .page-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    line-height: 1.15;
+    color: var(--white);
+  }
+
+  .page-title em {
+    font-style: italic;
+    color: var(--teal-light);
+  }
+
+  .page-desc {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .page-body { padding: 40px 52px 60px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .card-light {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+  }
+
+  /* ── HORIZON SLIDE ── */
+  .horizon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .horizon-col { display: flex; flex-direction: column; gap: 12px; }
+
+  .horizon-header {
+    border-radius: 10px 10px 0 0;
+    padding: 16px 18px;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .horizon-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+
+  .horizon-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .horizon-sub { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+
+  .horizon-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 14px 16px;
+    border-left: 3px solid;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .horizon-item:hover { background: rgba(255,255,255,0.07); }
+
+  .horizon-item-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; padding-right: 28px; }
+  .size-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 0;
+    flex-shrink: 0;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+  .size-s { font-size: 8px;  background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.2); }
+  .size-m { font-size: 11px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.35); }
+  .size-l { font-size: 14px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); border: 3px solid rgba(255,255,255,0.6); }
+
+  /* Card sizing by S/M/L */
+  .month-item:has(.size-s), .horizon-item:has(.size-s) { min-height: 52px; padding-top: 9px; padding-bottom: 9px; }
+  .month-item:has(.size-m), .horizon-item:has(.size-m) { min-height: 80px; padding-top: 14px; padding-bottom: 14px; }
+  .month-item:has(.size-l), .horizon-item:has(.size-l) { min-height: 114px; padding-top: 18px; padding-bottom: 20px; }
+
+  .horizon-item-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .horizon-bullets { list-style: none; margin-top: 5px; padding: 0; }
+  .horizon-bullets li { font-size: 13px; color: var(--muted); line-height: 1.5; padding: 2px 0 2px 14px; position: relative; }
+  .horizon-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--muted); }
+  .metric-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .metric-chip { font-size:11px; font-family:'DM Mono',monospace; padding:3px 9px; border-radius:10px; border:1px dashed rgba(255,255,255,0.2); color:var(--muted); background:rgba(255,255,255,0.04); display:flex; align-items:center; gap:5px; }
+  .metric-chip.needs-data { border-color:rgba(245,158,11,0.4); color:var(--amber); background:rgba(245,158,11,0.06); }
+  .metric-chip.needs-data::before { content:'⚠'; font-size:9px; }
+
+  /* OKR styles */
+  .okr-objective { font-size:15px; font-weight:700; color:var(--white); line-height:1.4; margin-bottom:4px; }
+  .okr-context { font-size:13px; color:var(--muted); margin-bottom:16px; line-height:1.5; }
+  .okr-kr { border-top:1px solid rgba(255,255,255,0.06); padding:12px 0 4px; }
+  .okr-kr-label { font-size:11px; font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:5px; }
+  .okr-kr-title { font-size:14px; font-weight:600; color:var(--white); margin-bottom:6px; }
+  .okr-kr-metric { font-size:13px; color:var(--muted); margin-bottom:3px; padding-left:12px; position:relative; }
+  .okr-kr-metric::before { content:'→'; position:absolute; left:0; color:var(--muted); font-size:11px; top:1px; }
+  .okr-kr-metric .val { font-family:'DM Mono',monospace; font-size:12px; color:var(--teal-light); }
+  .okr-kr-metric .tbd { font-family:'DM Mono',monospace; font-size:12px; color:var(--muted); background:rgba(255,255,255,0.06); padding:0 5px; border-radius:3px; }
+  .okr-sub-kr { margin-top:6px; padding-left:14px; border-left:2px solid rgba(255,255,255,0.08); }
+  .okr-sub-metric { font-size:12px; color:var(--muted); padding:2px 0 2px 10px; position:relative; }
+  .okr-sub-metric::before { content:'·'; position:absolute; left:2px; color:var(--muted); }
+
+  /* ── PARKING LOT ── */
+  .lot-table { width: 100%; border-collapse: collapse; }
+
+  .lot-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .lot-table td {
+    padding: 14px 14px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: top;
+  }
+
+  .lot-table td:nth-child(7) { min-width: 130px; }
+
+  .pr-company-pill {
+    display: inline-block;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+    white-space: nowrap;
+    background: rgba(255,255,255,0.08);
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .pr-requestor {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    display: block;
+  }
+
+  .lot-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .tag-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── 3-MONTH PLAN ── */
+  .months-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .month-col { display: flex; flex-direction: column; gap: 10px; }
+
+  .month-header {
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .month-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 13px 36px 13px 15px;
+    border-left: 3px solid;
+    position: relative;
+  }
+
+  .month-tag {
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 4px;
+  }
+  .s33-size {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    font-family: 'DM Mono', monospace; font-weight: 700; line-height: 1;
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7);
+    flex-shrink: 0;
+  }
+  .s33-s { font-size: 8px;  border: 1px solid rgba(255,255,255,0.2); }
+  .s33-m { font-size: 11px; border: 2px solid rgba(255,255,255,0.35); }
+  .s33-l { font-size: 14px; border: 3px solid rgba(255,255,255,0.6); }
+  .s33-table { width:100%; border-collapse:collapse; }
+  .s33-table thead th { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:0.1em; text-align:center; padding-bottom:8px; }
+  .s33-table thead th.col-item { text-align:left; width:52%; }
+  .s33-table thead th.col-size { width:12%; }
+  .s33-table thead th.col-sprint { width:18%; }
+  .s33-table tbody tr { border-top:1px solid rgba(255,255,255,0.07); }
+  .s33-table td { padding:7px 0; vertical-align:middle; }
+  .s33-table td.col-item { font-family:'Outfit',sans-serif; font-size:19px; color:#fff; }
+  .s33-table td.col-size { text-align:center; }
+  .s33-table td.col-sprint { text-align:center; }
+  .s33-dot-green  { width:16px; height:16px; border-radius:50%; background:#4ade80; display:inline-block; }
+  .s33-dot-red    { width:16px; height:16px; border-radius:50%; background:#f87171; display:inline-block; }
+  .s33-dot-hollow { width:16px; height:16px; border-radius:50%; border:2px solid rgba(255,255,255,0.4); display:inline-block; box-sizing:border-box; }
+
+
+  .month-text { font-size: 14.5px; line-height: 1.45; }
+
+  .month-metric {
+    background: rgba(16,185,129,0.1);
+    border-color: var(--mint) !important;
+    border-left-color: var(--mint) !important;
+  }
+
+  .month-metric .month-text { color: var(--teal-light); font-weight: 600; font-size: 12px; }
+
+  /* ── SPRINT TABLE ── */
+  .sprint-section { margin-bottom: 36px; }
+
+  .sprint-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .sprint-section-label {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .sprint-section-line { flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+
+  .sprint-table { width: 100%; border-collapse: collapse; }
+
+  .sprint-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .sprint-table td {
+    padding: 13px 14px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: middle;
+  }
+
+  .sprint-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .epic-name { font-weight: 600; }
+  .epic-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .progress-wrap { display: flex; align-items: center; gap: 8px; }
+  .progress-bar { width: 60px; height: 5px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+  .progress-label { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  .size-badge {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+
+  .pct-cell { font-size: 13px; font-weight: 700; font-family: 'DM Mono', monospace; }
+
+  /* ── LAUNDRY LIST ── */
+  .ticket-table { width: 100%; border-collapse: collapse; }
+
+  .ticket-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .ticket-table td {
+    padding: 11px 14px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+  }
+
+  .ticket-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .ticket-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .status-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .status-dot::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+  }
+
+  /* ── TOTALS ROW ── */
+  .totals-row td {
+    background: rgba(8,145,178,0.08) !important;
+    border-top: 1px solid rgba(8,145,178,0.3) !important;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* ── CAPACITY BAR ── */
+  .capacity-bar-wrap {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+  }
+
+  .capacity-label { font-size: 13px; color: var(--muted); margin-bottom: 10px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .capacity-track {
+    height: 28px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    display: flex;
+    overflow: hidden;
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .capacity-seg {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: all 0.3s;
+  }
+
+  .capacity-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .cap-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .cap-legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 3px;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+
+    .month-dropzone {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 60px;
+      padding: 4px 0;
+      transition: background 0.15s;
+      border-radius: 6px;
+    }
+    .month-dropzone.drag-over,
+    .horizon-dropzone.drag-over {
+      background: rgba(255,255,255,0.04);
+      outline: 1px dashed rgba(255,255,255,0.2);
+      outline-offset: 2px;
+    }
+    .draggable-item {
+      cursor: grab;
+      position: relative;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .draggable-item:active { cursor: grabbing; }
+    .draggable-item.dragging {
+      opacity: 0.35;
+      transform: scale(0.98);
+    }
+    .drag-handle {
+      position: absolute;
+      left: -2px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: rgba(255,255,255,0.15);
+      cursor: grab;
+      padding: 0 4px 0 2px;
+      line-height: 1;
+      transition: color 0.15s;
+      pointer-events: none;
+    }
+    .draggable-item:hover .drag-handle { color: rgba(255,255,255,0.4); }
+    .drop-indicator {
+      height: 3px;
+      background: var(--teal-light);
+      border-radius: 3px;
+      margin: 2px 0;
+      box-shadow: 0 0 8px rgba(34,211,238,0.8);
+      transition: opacity 0.1s;
+      pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="wordmark">ETS</div>
+    
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Planning</div>
+    <div class="nav-item active" onclick="showPage(event,'strategy')"><span class="nav-dot"></span>Strategy</div>
+    <div class="nav-item" onclick="showPage(event,'horizon')"><span class="nav-dot"></span>Internal Roadmap</div>
+    <div class="nav-item" onclick="showPage(event,'parking')"><span class="nav-dot"></span>Product Requests</div>
+    <div class="nav-item" onclick="showPage(event,'tickets')"><span class="nav-dot"></span>Mercury Improvements</div>
+    <div class="nav-item" onclick="showPage(event,'sprint33')"><span class="nav-dot"></span>Sprint 33 Planning</div>
+  </div>
+  <div class="nav-section" style="margin-top: auto;">
+    <div style="height:1px; background:rgba(255,255,255,0.08); margin: 8px 16px 12px;"></div>
+    <div class="nav-label" style="opacity:0.4;">Archive</div>
+    <div class="nav-item" onclick="showPage(event,'months')" style="opacity:0.6;"><span class="nav-dot"></span>Next 3 Months</div>
+    <div class="nav-item" onclick="showPage(event,'sprint')" style="opacity:0.6;"><span class="nav-dot"></span>Sprint 31</div>
+    <div class="nav-item" onclick="showPage(event,'archive-placeholder')" style="opacity:0.4; font-style:italic;"><span class="nav-dot"></span><span style="font-size:11px;">Older sprints will appear here</span></div>
+  </div>
+  <div class="sidebar-footer">
+    PM · David Shreni<br>
+    <span style="color: var(--teal-light); margin-top:4px; display:block;">Q1 2026</span>
+    <span style="color:rgba(255,255,255,0.3); font-size:10px; margin-top:4px; display:block; font-family:'DM Mono',monospace;">v A5</span>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <div style="position:fixed; top:16px; right:24px; font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.5); letter-spacing:0.08em; z-index:100;">David</div>
+
+  <!-- ── PAGE: HORIZON ── -->
+  <!-- ── PAGE: STRATEGY ── -->
+  <div class="page active" id="page-strategy">
+    <div class="page-header">
+      <div class="page-tag">01 · Strategy · 2026</div>
+      <div style="background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.4); border-radius:6px; padding:8px 14px; margin-bottom:16px; font-family:'DM Mono',monospace; font-size:11px; color:#fcd34d; letter-spacing:0.08em; text-transform:uppercase;">⚠ Placeholder — Content not finalized</div>
+      <h1 class="page-title">2026 <em>OKRs</em></h1>
+      <p class="page-desc">One objective per strategic bucket. Key results define what success looks like. Metrics marked <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); background:rgba(255,255,255,0.06); padding:1px 6px; border-radius:4px;">TBD</span> need real numbers before CEO review.</p>
+    </div>
+    <div class="page-body">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+
+        <!-- BIG BETS -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div style="padding:14px 20px 12px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:10px;">
+            <div style="width:8px; height:8px; border-radius:50%; background:var(--teal-light); flex-shrink:0;"></div>
+            <span style="font-size:14px; font-weight:700;">Big Bets</span>
+            <span style="margin-left:auto; font-size:11px; font-family:'DM Mono',monospace; color:var(--teal-light);">Expand Revenue</span>
+          </div>
+          <div style="padding:16px 20px 20px; display:flex; flex-direction:column;">
+
+            <div class="okr-objective">Findem autonomously delivers interview-ready candidates from a req</div>
+            <div class="okr-context">Recruiters review a slate, not a process. We collapse the time between opening a req and getting to interviews.</div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 1</div>
+              <div class="okr-kr-title">Reduce time-from-req-to-interview by 75%</div>
+              <div class="okr-kr-metric">Baseline: <span class="tbd">TBD — avg days today</span></div>
+              <div class="okr-kr-metric">Target: <span class="val">75% reduction</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">Fia completes search + shortlist with no manual sourcing</div>
+                <div class="okr-sub-metric">Recruiter reviews slate — does not configure search</div>
+              </div>
+            </div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 2</div>
+              <div class="okr-kr-title">50% of design partner searches completed by HM, no recruiter</div>
+              <div class="okr-kr-metric">Baseline: <span class="tbd">TBD — % HM-initiated searches today</span></div>
+              <div class="okr-kr-metric">Addressable segment: <span class="tbd">TBD — lean / HM-driven accounts</span></div>
+            </div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 3</div>
+              <div class="okr-kr-title">5+ integration partners actively querying Findem via MCP</div>
+              <div class="okr-kr-metric">Target: <span class="val">5 design partners by EOY</span></div>
+              <div class="okr-kr-metric">API revenue model: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">MCP server live: candidate search, match scoring, signals</div>
+                <div class="okr-sub-metric">External agents call Findem — not competitors</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- BASICS -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div style="padding:14px 20px 12px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:10px;">
+            <div style="width:8px; height:8px; border-radius:50%; background:var(--red); flex-shrink:0;"></div>
+            <span style="font-size:14px; font-weight:700;">Basics</span>
+            <span style="margin-left:auto; font-size:11px; font-family:'DM Mono',monospace; color:#fca5a5;">Reduce Churn</span>
+          </div>
+          <div style="padding:16px 20px 20px; display:flex; flex-direction:column;">
+
+            <div class="okr-objective">Customers trust the product works and don't need CS to confirm it</div>
+            <div class="okr-context">Reliability and transparency are table stakes. Failing here causes direct, measurable churn.</div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 1</div>
+              <div class="okr-kr-title">Reduce search-related support tickets by X%</div>
+              <div class="okr-kr-metric">Current p95 latency: <span class="tbd">TBD ms</span></div>
+              <div class="okr-kr-metric">Tickets/month from timeouts: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">p95 latency below threshold</div>
+                <div class="okr-sub-metric">Zero silent failures — errors surface clearly</div>
+              </div>
+            </div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 2</div>
+              <div class="okr-kr-title">Eliminate "is this working?" CS tickets from power users</div>
+              <div class="okr-kr-metric">CS tickets/week from visibility gaps: <span class="tbd">TBD</span></div>
+              <div class="okr-kr-metric">Accounts at churn risk from this: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">Task, campaign, ATS sync status — one view, no CS needed</div>
+              </div>
+            </div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 3</div>
+              <div class="okr-kr-title">Protect $443k+ ARR at risk from data credibility issues</div>
+              <div class="okr-kr-metric">Nutanix ARR: <span class="val">$443k</span> — trust broken by hidden default</div>
+              <div class="okr-kr-metric">Other accounts with same issue: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">EU ethnicity data removed + monitored</div>
+                <div class="okr-sub-metric">Filter match defaults configurable at org level</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- BREAD AND BUTTER -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div style="padding:14px 20px 12px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:10px;">
+            <div style="width:8px; height:8px; border-radius:50%; background:var(--amber); flex-shrink:0;"></div>
+            <span style="font-size:14px; font-weight:700;">Bread & Butter</span>
+            <span style="margin-left:auto; font-size:11px; font-family:'DM Mono',monospace; color:var(--amber);">Reduce Churn</span>
+          </div>
+          <div style="padding:16px 20px 20px; display:flex; flex-direction:column;">
+
+            <div class="okr-objective">Core recruiter workflows are fast enough that Findem is the default tool</div>
+            <div class="okr-context">Incremental but compounding. If daily tasks are slow or broken, power users drift to spreadsheets and competitors.</div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 1</div>
+              <div class="okr-kr-title">Reduce candidate review time from 15 min → 5 min per 100 candidates</div>
+              <div class="okr-kr-metric">Baseline: <span class="val">15 min / 100 candidates</span> (measured)</div>
+              <div class="okr-kr-metric">DAU impact if solved: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">Bulk shortlisting via natural language</div>
+                <div class="okr-sub-metric">Inline summaries + comparative ranking in chat</div>
+              </div>
+            </div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 2</div>
+              <div class="okr-kr-title">Reduce campaign creation time and abandonment rate</div>
+              <div class="okr-kr-metric">Creation time today: <span class="tbd">TBD min</span></div>
+              <div class="okr-kr-metric">% users abandoning campaign setup: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">Email signatures, ATS job link auto-pull</div>
+                <div class="okr-sub-metric">Per-campaign analytics: sends, replies, response rate</div>
+              </div>
+            </div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 3</div>
+              <div class="okr-kr-title">New user reaches first viable search in under 60 seconds</div>
+              <div class="okr-kr-metric">Baseline: <span class="val">8 min avg</span> for complex search setup</div>
+              <div class="okr-kr-metric">New user drop-off at search setup: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">JD → facets via Fia in under 60s</div>
+                <div class="okr-sub-metric">Zero-results state gives actionable next steps</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- BREAKING EXPERIMENTS -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div style="padding:14px 20px 12px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:10px;">
+            <div style="width:8px; height:8px; border-radius:50%; background:#a78bfa; flex-shrink:0;"></div>
+            <span style="font-size:14px; font-weight:700;">Breaking Experiments</span>
+            <span style="margin-left:auto; font-size:11px; font-family:'DM Mono',monospace; color:#a78bfa;">Acquire Customers</span>
+          </div>
+          <div style="padding:16px 20px 20px; display:flex; flex-direction:column;">
+
+            <div class="okr-objective">Validate 3 new growth vectors that don't require a sales cycle</div>
+            <div class="okr-context">Each is a time-boxed bet with a clear kill condition. Ship → measure → cut or scale. No zombie experiments.</div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 1</div>
+              <div class="okr-kr-title">Instant Match Link converts shared links to paid signups</div>
+              <div class="okr-kr-metric">Kill condition: <span class="val">no conversion in 60 days → cut</span></div>
+              <div class="okr-kr-metric">Current avg CAC: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">Job URL → 10 matched candidates, shareable externally</div>
+                <div class="okr-sub-metric">Measures: shares → signups → paid conversion rate</div>
+              </div>
+            </div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 2</div>
+              <div class="okr-kr-title">Candidate signals measurably change recruiter decisions</div>
+              <div class="okr-kr-metric">Kill condition: <span class="val">signals not clicked in 30 days → redesign</span></div>
+              <div class="okr-kr-metric">Current candidate CTR on results: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">Retention Risk, Long-Tenure, Undervalued Trajectory badges</div>
+                <div class="okr-sub-metric">Measures: signal click rate, shortlist rate after signal view</div>
+              </div>
+            </div>
+
+            <div class="okr-kr">
+              <div class="okr-kr-label">KR 3</div>
+              <div class="okr-kr-title">Inbound review in Findem lifts DAU among sourcing-first teams</div>
+              <div class="okr-kr-metric">Kill condition: <span class="val">no DAU lift in 45 days → deprioritize</span></div>
+              <div class="okr-kr-metric">DAU sessions currently lost to ATS: <span class="tbd">TBD</span></div>
+              <div class="okr-sub-kr">
+                <div class="okr-sub-metric">Score and route inbound applicants inside Findem</div>
+                <div class="okr-sub-metric">Measures: inbound sessions in Findem vs ATS, daily active rate</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: INTERNAL ROADMAP ── -->
+  <div class="page" id="page-horizon">
+    <div class="page-header">
+      <div class="page-tag">02 · Internal Roadmap · 2026</div>
+      <h1 class="page-title">Where We're <em>Going</em></h1>
+      <p class="page-desc">2026 Product Roadmap — internal view across three horizons.</p>
+      <button id="horizon-exec-toggle" onclick="toggleHorizonExec()" style="position:absolute; top:32px; right:32px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:var(--muted); border-radius:6px; padding:6px 12px; font-family:'DM Mono',monospace; font-size:11px; cursor:pointer; letter-spacing:0.05em;">⬛ Exec</button>
+    </div>
+    <div class="page-body">
+      <div class="horizon-grid" id="horizon-grid">
+
+        <!-- NOW -->
+        <div class="horizon-col">
+          <div class="horizon-header" style="background: rgba(8,145,178,0.2); border: 1px solid rgba(8,145,178,0.3);">
+            <div class="horizon-label">Now</div>
+            <div class="horizon-title">Now</div>
+            <div class="horizon-sub"></div>
+          </div>
+          <div class="horizon-dropzone" data-col="now">
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--teal);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Large Candidate Pools</div><ul class="horizon-bullets"><li>Support for large talent pools and talent communities at scale</li><li>Performance and UX improvements for high-volume candidate sets</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--teal);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Talent Pool Improvements</div><ul class="horizon-bullets"><li>Enhanced talent pool management, filtering, and candidate tracking</li><li>Improved workflows for building and maintaining talent communities</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--teal);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Renewing Customer Enhancements</div><ul class="horizon-bullets"><li>Feature improvements targeting retention and renewal for existing customers</li><li>Addressing top pain points from renewing accounts</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--teal);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Shortlist Usability</div><ul class="horizon-bullets"><li>Improved shortlist interactions and status management</li><li>Candidate review flow refresh</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--teal);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Homepage Usability</div><ul class="horizon-bullets"><li>Task shortcuts for common recruiter actions</li><li>Surfaces recent searches, active campaigns, pipeline at a glance</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--teal);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Inbounds Usability</div><ul class="horizon-bullets"><li>Inbound applicant review, scoring, and routing within Findem</li><li>Fia-powered inbound candidate scoring</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--teal);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Speed — Shortlist</div><ul class="horizon-bullets"><li>Shortlist API to &lt;500ms response time</li><li>Faster candidate load and status update flows</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--teal);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Fia V1 — Search / Inbounds / Shortlist</div><ul class="horizon-bullets"><li>JD → facets → ranked results in under 60s</li><li>Conversational search refinement loop</li><li>Fia-assisted inbound review and shortlist management</li></ul></div>
+          </div>
+        </div>
+
+        <!-- NEXT 3 SPRINTS -->
+        <div class="horizon-col">
+          <div class="horizon-header" style="background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.3);">
+            <div class="horizon-label">Next 3 Sprints</div>
+            <div class="horizon-title">Next 3 Sprints</div>
+            <div class="horizon-sub"></div>
+          </div>
+          <div class="horizon-dropzone" data-col="next">
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--purple);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Speed — Projects &amp; Search Results<span class="size-circle size-m">M</span></div><ul class="horizon-bullets"><li>Implement Project Page telemetry</li><li>Improve Project List API</li><li>Copilot load time (1st 10 candidates appear)</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--purple);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Reliability (less fails)<span class="size-circle size-m">M</span></div><ul class="horizon-bullets"><li>Drive demo fails to &lt;1 per week (purple squirrels, hangs, Corey Mathews Speed)</li><li>Continue to whittle down purple squirrels</li><li>Investigate zero search results</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--purple);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Renewing Customer Enhancements Pt 2<span class="size-circle size-l">L</span></div><ul class="horizon-bullets"><li>Campaigns — Redesign Campaign page to improve campaign performance visibility</li><li>ATS Sync visibility</li><li>Notifications — Improved alerts on Campaign Failures</li><li>Org Settings — Help Admins see and adjust org permissions</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--purple);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Fia V2 — Campaigns / Reporting / Projects<span class="size-circle size-m">M</span></div><ul class="horizon-bullets"><li>Campaigns — Deeper reporting and analysis</li><li>Campaigns — Adjust campaign content/settings (not create)</li><li>Fia for Projects Page — Product Brain and Shift+F Search</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: rgba(255,255,255,0.2);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Search Result Relevance (ETS+Infra)<span class="size-circle size-l">L</span></div><ul class="horizon-bullets"><li>Title Search</li><li>Search Harness</li><li>Quick Hitters</li></ul></div>
+          </div>
+        </div>
+
+        <!-- ON THE HORIZON -->
+        <div class="horizon-col">
+          <div class="horizon-header" style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.25);">
+            <div class="horizon-label">On the Horizon</div>
+            <div class="horizon-title">On the Horizon</div>
+            <div class="horizon-sub">Exploratory · Subject to change</div>
+          </div>
+          <div class="horizon-dropzone" data-col="horizon">
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Inbounds as a Product — Fia Voice + Enhanced Fraud<span class="size-circle size-m">M</span></div><ul class="horizon-bullets"><li>Fia-powered voice screening for inbound applicants</li><li>Enhanced fraud detection and candidate verification at scale</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Campaign Reporting<span class="size-circle size-l">L</span></div><ul class="horizon-bullets"><li>Per-campaign analytics: delivery, response rates, conversions</li><li>Exportable reports for hiring managers</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Smart Apply<span class="size-circle size-m">M</span></div><ul class="horizon-bullets"><li>Candidate-facing apply flow pre-populated from Findem profile</li><li>Reduces drop-off between interest and application</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Sales — Customized Demos<span class="size-circle size-l">L</span></div><ul class="horizon-bullets"><li>Enable configurable demo to ingest JDs, set company-specific competitors/insights, train on employees, deliver more relevant results through Fia</li><li>Deliver end-to-end flow with automated/customized Glider setup</li><li>Growth — Set up metering/billing in Findem Growth</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Team Lead Visibility Dashboard<span class="size-circle size-l">L</span></div><ul class="horizon-bullets"><li>Task status, campaign delivery, ATS sync state in one view</li><li>Self-serve — no CS contact required</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Campaign Effectiveness Tooling<span class="size-circle size-l">L</span></div><ul class="horizon-bullets"><li>LinkedIn message integration</li><li>A/B response tracking</li><li>Per-campaign analytics dashboard</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">CRM Nurture Agent<span class="size-circle size-l">L</span></div><ul class="horizon-bullets"><li>Automated outreach sequences with human-in-the-loop approval</li><li>Tone calibration from prior accepted messages</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Deeper LinkedIn Integration<span class="size-circle size-m">M</span></div><ul class="horizon-bullets"><li>Richer LinkedIn data signals surfaced within Findem candidate profiles and search</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Bring Exec Mapping to TA<span class="size-circle size-l">L</span></div><ul class="horizon-bullets"><li>Surface executive mapping signals within the TA product</li><li>Unified view of org charts and leadership pipeline data</li></ul></div>
+            <div class="horizon-item draggable-item" draggable="true" style="border-left-color: var(--amber);"><div class="drag-handle">⠿</div><div class="horizon-item-title">Findem Growth<span class="size-circle size-l">L</span></div><ul class="horizon-bullets"><li>Enable Payments</li></ul></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── PAGE: PARKING LOT ── -->
+  <div class="page" id="page-parking">
+    <div class="page-header">
+      <div class="page-tag">02 · Jira · PR Board</div>
+      <h1 class="page-title">Product <em>Requests</em></h1>
+      <p class="page-desc">Live from the Jira PR board. All incoming product requests, their status, priority, and current owner.</p>
+      <div style="background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); border-radius:6px; padding:8px 14px; margin-top:12px; font-family:'DM Mono',monospace; font-size:11px; color:#fca5a5; letter-spacing:0.08em; text-transform:uppercase;">⚠ Not Updated — Data may be stale</div>
+    </div>
+    <div class="page-body">
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <!-- Section header: Jira PR Board -->
+        <div style="padding: 16px 18px 8px; font-size:11px; font-family:'DM Mono',monospace; color:var(--teal-light); letter-spacing:0.1em; text-transform:uppercase; border-bottom: 1px solid rgba(255,255,255,0.06);">
+          📋 From Jira · Product Requests Board (PR) · Live as of Mar 9, 2026
+        </div>
+        <div style="overflow-x: auto;">
+        <table class="lot-table" style="min-width: 900px;">
+          <thead>
+            <tr>
+              <th style="width:70px;">Ticket</th>
+              <th style="width:100px;">Category</th>
+              <th style="width:180px;">Request</th>
+              <th>Description</th>
+              <th style="width:70px;">Priority</th>
+              <th style="width:110px;">Status</th>
+              <th style="width:140px;">From</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ticket-id"><a href="https://findemjira.atlassian.net/browse/PR-12" target="_blank" style="color:var(--teal-light); text-decoration:none;">PR-12</a></td>
+              <td><span class="tag-pill" style="background:rgba(8,145,178,0.15);color:var(--teal-light);">Campaigns</span></td>
+              <td style="font-weight:600;">Email Signatures</td>
+              <td style="color:var(--muted); font-size:12px;">Users want email signatures on outreach. Competitors (e.g. Gem) already support this. High customer demand.</td>
+              <td><span style="color:var(--red); font-size:11px; font-weight:600;">High</span></td>
+              
+              <td><span style="color:var(--mint); font-size:11px; font-family:'DM Mono',monospace;">RRP Approved</span></td>
+              <td>
+                <div class="pr-requestor">david</div>
+              </td>
+            </tr>
+            <tr>
+              <td class="ticket-id"><a href="https://findemjira.atlassian.net/browse/PR-16" target="_blank" style="color:var(--teal-light); text-decoration:none;">PR-16</a></td>
+              <td><span class="tag-pill" style="background:rgba(124,58,237,0.15);color:#a78bfa;">Search</span></td>
+              <td style="font-weight:600;">Guided Search: Honor Intake Attributes</td>
+              <td style="color:var(--muted); font-size:12px;">If a user provides filters (college, grad year) at Guided Search intake, they should be applied automatically or Fia should prompt whether to apply them.</td>
+              <td><span style="color:var(--muted); font-size:11px; font-weight:600;">Low</span></td>
+              
+              <td><span style="color:var(--mint); font-size:11px; font-family:'DM Mono',monospace;">PM Approved</span></td>
+              <td>
+                <div class="pr-requestor">Victoria Arocho</div>
+              </td>
+            </tr>
+            <tr>
+              <td class="ticket-id"><a href="https://findemjira.atlassian.net/browse/PR-19" target="_blank" style="color:var(--teal-light); text-decoration:none;">PR-19</a></td>
+              <td><span class="tag-pill" style="background:rgba(8,145,178,0.15);color:var(--teal-light);">Campaigns</span></td>
+              <td style="font-weight:600;">Newsletter Expiry Status Update</td>
+              <td style="color:var(--muted); font-size:12px;">Candidates stuck in "Pending"/"Looking for Emails" after a newsletter expires. Should auto-update statuses to avoid confusion about whether emails will still be sent.</td>
+              <td><span style="color:var(--amber); font-size:11px; font-weight:600;">Medium</span></td>
+              
+              <td><span style="color:var(--mint); font-size:11px; font-family:'DM Mono',monospace;">Parking Lot</span></td>
+              <td>
+                <div class="pr-requestor">Victoria Arocho</div>
+                <span class="pr-company-pill">Maples</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="ticket-id"><a href="https://findemjira.atlassian.net/browse/PR-17" target="_blank" style="color:var(--teal-light); text-decoration:none;">PR-17</a></td>
+              <td><span class="tag-pill" style="background:rgba(239,68,68,0.15);color:#fca5a5;">Compliance</span></td>
+              <td style="font-weight:600;">EU Ethnicity Data Removal + Monitoring</td>
+              <td style="color:var(--muted); font-size:12px;">Confirm ethnicity data is removed from EU profiles and set up monitoring to alert if it returns. High priority per NetApp request.</td>
+              <td><span style="color:var(--amber); font-size:11px; font-weight:600;">Medium</span></td>
+              
+              <td><span style="color:var(--muted); font-size:11px; font-family:'DM Mono',monospace;">Backlog</span></td>
+              <td>
+                <div class="pr-requestor">Lech Kaiel</div>
+                <span class="pr-company-pill">NetApp</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="ticket-id"><a href="https://findemjira.atlassian.net/browse/PR-15" target="_blank" style="color:var(--teal-light); text-decoration:none;">PR-15</a></td>
+              <td><span class="tag-pill" style="background:rgba(124,58,237,0.15);color:#a78bfa;">Search</span></td>
+              <td style="font-weight:600;">Zero Results: Suggest Filter Adjustments</td>
+              <td style="color:var(--muted); font-size:12px;">When a search returns zero results, proactively suggest specific filter adjustments to help the user recover without starting over.</td>
+              <td><span style="color:var(--muted); font-size:11px; font-weight:600;">Low</span></td>
+              
+              <td><span style="color:var(--mint); font-size:11px; font-family:'DM Mono',monospace;">Parking Lot</span></td>
+              <td>
+                <div class="pr-requestor">david</div>
+              </td>
+            </tr>
+            <tr>
+              <td class="ticket-id"><a href="https://findemjira.atlassian.net/browse/PR-14" target="_blank" style="color:var(--teal-light); text-decoration:none;">PR-14</a></td>
+              <td><span class="tag-pill" style="background:rgba(8,145,178,0.15);color:var(--teal-light);">Campaigns</span></td>
+              <td style="font-weight:600;">ATS Job Link Auto-Pull for Campaigns</td>
+              <td style="color:var(--muted); font-size:12px;">Job Link not automatically pulling from the linked ATS req for Template and Auto Personalization Campaigns. Manual step creates friction.</td>
+              <td><span style="color:var(--muted); font-size:11px; font-weight:600;">Low</span></td>
+              
+              <td><span style="color:var(--mint); font-size:11px; font-family:'DM Mono',monospace;">Parking Lot</span></td>
+              <td>
+                <div class="pr-requestor">david</div>
+              </td>
+            </tr>
+            <tr>
+              <td class="ticket-id"><a href="https://findemjira.atlassian.net/browse/PR-13" target="_blank" style="color:var(--teal-light); text-decoration:none;">PR-13</a></td>
+              <td><span class="tag-pill" style="background:rgba(124,58,237,0.15);color:#a78bfa;">Search</span></td>
+              <td style="font-weight:600;">Filter Matches Org-Level Setting</td>
+              <td style="color:var(--muted); font-size:12px;">Nutanix ($443k ARR) wants to set "include shortlisted candidates from other projects" as default at org level. Current hidden setting erodes data trust. High retention risk.</td>
+              <td><span style="color:var(--muted); font-size:11px; font-weight:600;">Low</span></td>
+              
+              <td><span style="color:var(--mint); font-size:11px; font-family:'DM Mono',monospace;">Parking Lot</span></td>
+              <td>
+                <div class="pr-requestor">david</div>
+                <span class="pr-company-pill">Nutanix</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: 3-MONTH PLAN ── -->
+  <div class="page" id="page-months">
+    <div class="page-header" style="position:relative;">
+      <div class="page-tag">03 · Roadmap</div>
+      <h1 class="page-title">Next <em>3 Months</em></h1>
+      <p class="page-desc">Prioritized work broken down month by month. Drag cards to reorder or move between months.</p>
+      <button id="months-exec-toggle" onclick="toggleMonthsExec()" title="Exec mode — hide bullets" style="
+        position: absolute; top: 0; right: 0;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 6px;
+        padding: 4px 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--muted);
+        font-size: 11px;
+        font-family: 'DM Mono', monospace;
+        letter-spacing: 0.05em;
+        transition: all 0.2s;
+      " onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.color='var(--fg)'"
+         onmouseout="if(!this.classList.contains('active')){this.style.background='rgba(255,255,255,0.06)'; this.style.color='var(--muted)'}">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span id="months-exec-label">Exec</span>
+      </button>
+    </div>
+    <div class="page-body">
+      <div class="months-grid" id="months-grid">
+
+        <div class="month-col" data-month="1">
+          <div class="month-header" style="background: rgba(8,145,178,0.2); border: 1px solid rgba(8,145,178,0.3);">
+            Current Month
+            <div style="font-size:12px; font-weight:400; opacity:0.7; margin-top:2px;">March 2026</div>
+          </div>
+          <div class="month-dropzone" data-month="1">
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Sprint 31</div>
+              <div class="horizon-item-title">Inbounds Scorecard<span class="size-circle size-l">L</span></div>
+              <ul class="horizon-bullets"><li>NL scorecarding for inbound candidates</li><li>FE/BE, segments, filter sidebar, bulk advance</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Sprint 31</div>
+              <div class="horizon-item-title">Deliverability Protection<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Default campaign logic, branding redesign Phase 1</li><li>Timestamp + activity bug fixes</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Sprint 31</div>
+              <div class="horizon-item-title">Campaign Execution<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>FIA timeout, unrealistic options, command execution</li><li>Attribute ID display issues</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Sprint 31</div>
+              <div class="horizon-item-title">Paychex Paywall<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>0-contact paywall</li><li>Billing meter/usage components for sidebar + admin pages</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Sprint 31</div>
+              <div class="horizon-item-title">Campaign Management<span class="size-circle size-s">S</span></div>
+              <ul class="horizon-bullets"><li>Dynamic filter mismatch, candidate count bugs</li><li>Advanced engagement filters, people upload errors</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Sprint 31</div>
+              <div class="horizon-item-title">Fia Inbounds<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Fia-powered review and routing for inbound applicants</li><li>Scoring and bulk advance within Findem</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag month-tag-upnext">Up Next</div>
+              <div class="horizon-item-title">Fia Campaigns<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Conversational campaign creation and editing via Fia</li><li>Message personalization from candidate attributes</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag month-tag-upnext">Up Next</div>
+              <div class="horizon-item-title">Title Search<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Improved title-based search fidelity and ranking</li><li>Better handling of title variants and seniority signals</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag month-tag-upnext">Up Next</div>
+              <div class="horizon-item-title">Homepage V2<span class="size-circle size-s">S</span></div>
+              <ul class="horizon-bullets"><li>Redesigned homepage with task shortcuts for common recruiter actions</li><li>Surfaces recent searches, active campaigns, and pipeline at a glance</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Next Sprint</div>
+              <div class="horizon-item-title">Fia Search — Beta Bugs<span class="s33-size s33-l">L</span><span class="size-circle size-l">L</span></div>
+              <ul class="horizon-bullets"><li>Bug fixes surfaced from Fia Search beta testing</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--teal);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag month-tag-upnext">Up Next</div>
+              <div class="horizon-item-title">Homepage Introduction<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Onboarding-oriented homepage introducing key product surfaces to new users</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="month-col" data-month="2">
+          <div class="month-header" style="background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.3);">
+            Month 2
+            <div style="font-size:12px; font-weight:400; opacity:0.7; margin-top:2px;">Committed · In planning</div>
+          </div>
+          <div class="month-dropzone" data-month="2">
+
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--purple);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Growth</div>
+              <div class="horizon-item-title">Findem Growth — SMB Onboarding<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Self-serve onboarding: job URL → first search in under 5 minutes</li><li>No CS required</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--purple);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Next Sprint</div>
+              <div class="horizon-item-title">Shortlist UX Refresh<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Improved shortlist interactions, status management, and candidate review flow</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--purple);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Sales</div>
+              <div class="horizon-item-title">Configurable Demo Environment<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Sandboxed demo mode with configurable data sets</li><li>Role-specific flows for sales and prospect walkthroughs</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--purple);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Next Sprint</div>
+              <div class="horizon-item-title">Sailpoint Contact Info Refresh<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Refresh and sync contact data for Sailpoint integration</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--purple);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Next Sprint</div>
+              <div class="horizon-item-title">Make Everything a Large Talent Pool<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Unify all sourcing surfaces under Large Talent Pool / Talent Community model</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--purple);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Next Sprint</div>
+              <div class="horizon-item-title">Campaign Monitoring<span class="s33-size s33-m">M</span><span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Real-time visibility into campaign health, delivery, and response rates</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="month-col" data-month="3">
+          <div class="month-header" style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.25);">
+            Month 3
+            <div style="font-size:12px; font-weight:400; opacity:0.7; margin-top:2px;">Exploratory · Subject to change</div>
+          </div>
+          <div class="month-dropzone" data-month="3">
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--amber);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Next Month</div>
+              <div class="horizon-item-title">Quick Reply Buttons<span class="size-circle size-l">L</span></div>
+              <ul class="horizon-bullets"><li>Clickable reply options surfaced in Fia responses to reduce manual typing</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--amber);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Next Month</div>
+              <div class="horizon-item-title">Deeper LinkedIn Integration<span class="size-circle size-l">L</span></div>
+              <ul class="horizon-bullets"><li>Richer LinkedIn data signals surfaced within Findem candidate profiles and search</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--amber);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Fia</div>
+              <div class="horizon-item-title">Fia — Autonomous Search Agent<span class="size-circle size-l">L</span></div>
+              <ul class="horizon-bullets"><li>Persistent search memory across reqs</li><li>Refines parameters based on prior hiring outcomes</li><li>No recruiter input required</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--amber);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Campaign</div>
+              <div class="horizon-item-title">Campaign Effectiveness Tooling<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>LinkedIn message integration</li><li>Quick-reply templates + A/B response tracking</li><li>Per-campaign analytics dashboard</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--amber);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">Growth</div>
+              <div class="horizon-item-title">Smart Apply<span class="size-circle size-m">M</span></div>
+              <ul class="horizon-bullets"><li>Candidate-facing apply flow pre-populated from Findem profile</li><li>Reduces drop-off between interest and application</li></ul>
+            </div>
+            <div class="month-item draggable-item" draggable="true" style="border-left-color: var(--amber);">
+              <div class="drag-handle">⠿</div>
+              <div class="month-tag">CRM</div>
+              <div class="horizon-item-title">CRM Nurture Agent<span class="size-circle size-l">L</span></div>
+              <ul class="horizon-bullets"><li>Automated outreach sequences with human-in-the-loop approval</li><li>Tone calibration from prior accepted messages</li></ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script>
+    (function() {
+      let dragEl = null;
+      let dragGhost = null;
+
+      function initDrag() {
+        document.querySelectorAll('.draggable-item').forEach(item => {
+          item.addEventListener('dragstart', onDragStart);
+          item.addEventListener('dragend', onDragEnd);
+        });
+        document.querySelectorAll('.month-dropzone, .horizon-dropzone').forEach(zone => {
+          zone.addEventListener('dragover', onDragOver);
+          zone.addEventListener('dragleave', onDragLeave);
+          zone.addEventListener('drop', onDrop);
+        });
+      }
+
+      function onDragStart(e) {
+        dragEl = this;
+        this.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', '');
+        // Custom ghost: slightly scaled clone
+        dragGhost = this.cloneNode(true);
+        dragGhost.style.cssText = `position:fixed; top:-1000px; left:-1000px; width:${this.offsetWidth}px; opacity:0.9; pointer-events:none; z-index:9999;`;
+        document.body.appendChild(dragGhost);
+        e.dataTransfer.setDragImage(dragGhost, e.offsetX, e.offsetY);
+      }
+
+      function onDragEnd() {
+        this.classList.remove('dragging');
+        if (dragGhost) { dragGhost.remove(); dragGhost = null; }
+        document.querySelectorAll('.month-dropzone, .horizon-dropzone').forEach(z => z.classList.remove('drag-over'));
+        document.querySelectorAll('.drop-indicator').forEach(i => i.remove());
+        dragEl = null;
+      }
+
+      function getInsertPosition(zone, clientY) {
+        const items = [...zone.querySelectorAll('.draggable-item:not(.dragging)')];
+        for (let i = 0; i < items.length; i++) {
+          const rect = items[i].getBoundingClientRect();
+          const mid = rect.top + rect.height / 2;
+          if (clientY < mid) return { before: items[i], index: i };
+        }
+        return { before: null, index: items.length };
+      }
+
+      function onDragOver(e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        const zone = this;
+        zone.classList.add('drag-over');
+
+        // Remove old indicators
+        zone.querySelectorAll('.drop-indicator').forEach(i => i.remove());
+
+        const pos = getInsertPosition(zone, e.clientY);
+        const indicator = document.createElement('div');
+        indicator.className = 'drop-indicator';
+
+        if (pos.before) {
+          zone.insertBefore(indicator, pos.before);
+        } else {
+          // Insert before the metric item if it exists
+          const metric = zone.querySelector('.month-metric');
+          if (metric) zone.insertBefore(indicator, metric);
+          else zone.appendChild(indicator);
+        }
+      }
+
+      function onDragLeave(e) {
+        if (!this.contains(e.relatedTarget)) {
+          this.classList.remove('drag-over');
+          this.querySelectorAll('.drop-indicator').forEach(i => i.remove());
+        }
+      }
+
+      function onDrop(e) {
+        e.preventDefault();
+        if (!dragEl) return;
+        const zone = this;
+        zone.classList.remove('drag-over');
+        zone.querySelectorAll('.drop-indicator').forEach(i => i.remove());
+
+        const pos = getInsertPosition(zone, e.clientY);
+        if (pos.before && pos.before !== dragEl) {
+          zone.insertBefore(dragEl, pos.before);
+        } else if (!pos.before) {
+          const metric = zone.querySelector('.month-metric');
+          if (metric) zone.insertBefore(dragEl, metric);
+          else zone.appendChild(dragEl);
+        }
+
+        // Re-bind dragstart/dragend on moved element
+        dragEl.removeEventListener('dragstart', onDragStart);
+        dragEl.removeEventListener('dragend', onDragEnd);
+        dragEl.addEventListener('dragstart', onDragStart);
+        dragEl.addEventListener('dragend', onDragEnd);
+      }
+
+      // Init on page load
+      document.addEventListener('DOMContentLoaded', initDrag);
+      // Also init immediately in case DOM is already ready
+      if (document.readyState !== 'loading') initDrag();
+    })();
+  </script>
+
+  <!-- ── PAGE: SPRINT PRIORITIES ── -->
+  <div class="page" id="page-sprint">
+    <div class="page-header">
+      <div class="page-tag">04 · Current Sprint</div>
+      <h1 class="page-title">CCS Sprint <em>31</em></h1>
+      <p class="page-desc">4 Mar – 17 Mar · 69 work items · Points not yet returned by API — placeholder capacity shown.</p>
+    </div>
+    <div class="page-body">
+
+      <!-- Capacity Bar -->
+      <div class="capacity-bar-wrap">
+
+        <!-- header row -->
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px;">
+          <div style="font-size:13px; font-weight:600; color:var(--fg); letter-spacing:0.03em;">Sprint Capacity · 384 pts total</div>
+          <div style="font-size:11px; color:var(--muted); font-family:'DM Mono',monospace;">Planned 59.5 · Bugs 64 · Remaining 260.5</div>
+        </div>
+
+        <!-- PLAN bar -->
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+          <div style="font-size:11px; font-family:'DM Mono',monospace; color:var(--muted); width:52px; text-align:right; flex-shrink:0;">PLAN</div>
+          <div class="capacity-track" style="flex:1;">
+            <div class="capacity-seg" style="width:67.8%; background:rgba(34,211,238,0.25); border-right:1px solid rgba(34,211,238,0.4);">Planned Work 68%</div>
+            <div class="capacity-seg" style="width:16.7%; background:rgba(239,68,68,0.3); border-right:1px solid rgba(239,68,68,0.4);">Unplanned 17%</div>
+            <div class="capacity-seg" style="width:15.5%; background:rgba(139,92,246,0.2);">Team+Plan 16%</div>
+          </div>
+        </div>
+
+        <!-- LIVE bar -->
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <div style="font-size:11px; font-family:'DM Mono',monospace; color:var(--mint); width:52px; text-align:right; flex-shrink:0;">LIVE</div>
+          <div class="capacity-track" style="flex:1;">
+            <div class="capacity-seg" style="width:22.7%; background:#0891b2;">Inbounds 87</div>
+            <div class="capacity-seg" style="width:5.5%; background:#f59e0b;">Deliv. 21</div>
+            <div class="capacity-seg" style="width:3.6%; background:#ec4899;">Campaigns 14</div>
+            <div class="capacity-seg" style="width:2.9%; background:#8b5cf6;">Paychex 11</div>
+            <div class="capacity-seg" style="width:1.6%; background:#f97316;">Mgmt 6</div>
+            <div class="capacity-seg" style="width:31.5%; background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.25);">Remaining 260.5</div>
+            <div class="capacity-seg" style="width:1.6%; background:rgba(239,68,68,0.7); border-left:1px solid rgba(239,68,68,0.6);">6</div><div class="capacity-seg" style="width:15.1%; background:rgba(239,68,68,0.2);">Bugs rem. 58</div>
+            <div class="capacity-seg" style="width:15.5%; background:rgba(139,92,246,0.2); border-left:1px solid rgba(139,92,246,0.25);">Team+Plan 59.5</div>
+          </div>
+        </div>
+
+        <!-- legend -->
+        <div class="capacity-legend">
+          <div class="cap-legend-item"><div class="cap-legend-dot" style="background:#0891b2"></div>Inbounds Scorecard — 87 pts</div>
+          <div class="cap-legend-item"><div class="cap-legend-dot" style="background:#f59e0b"></div>Deliverability Protection — 21 pts</div>
+          <div class="cap-legend-item"><div class="cap-legend-dot" style="background:#ec4899"></div>Campaign Execution — 14 pts</div>
+          <div class="cap-legend-item"><div class="cap-legend-dot" style="background:#8b5cf6"></div>Paychex Paywall — 11 pts</div>
+          <div class="cap-legend-item"><div class="cap-legend-dot" style="background:#f97316"></div>Campaign Mgmt — 6 pts</div>
+          <div class="cap-legend-item"><div class="cap-legend-dot" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2)"></div>Planned Work (remaining) — 260.5 pts</div>
+          <div class="cap-legend-item"><div class="cap-legend-dot" style="background:rgba(239,68,68,0.7)"></div>Unplanned Work used — 6 pts</div>
+          <div class="cap-legend-item"><div class="cap-legend-dot" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4)"></div>Unplanned Work remaining — 58 pts</div>
+          <div class="cap-legend-item"><div class="cap-legend-dot" style="background:rgba(139,92,246,0.3)"></div>Team+Plan — 59.5 pts</div>
+        </div>
+
+      </div>
+
+      <!-- EPICS -->
+      <div class="sprint-section">
+        <div class="sprint-section-header">
+          <span class="sprint-section-label" style="color:var(--teal-light);">CCS Epics · Sprint 31</span>
+          <div class="sprint-section-line"></div>
+          <button id="exec-toggle" onclick="toggleExecMode()" title="Exec mode — hide details" style="
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 6px;
+            padding: 4px 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--muted);
+            font-size: 11px;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+            flex-shrink: 0;
+          " onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.color='var(--fg)'" 
+             onmouseout="this.style.background='rgba(255,255,255,0.06)'; this.style.color='var(--muted)'">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span id="exec-label">Exec</span>
+          </button>
+        </div>
+        <div class="card" style="padding:0; overflow:hidden;">
+          <table class="sprint-table">
+            <thead>
+              <tr>
+                <th style="width:30%;">Epic</th>
+                <th class="detail-col">Focus</th>
+                <th style="width:10%;">Points</th>
+                <th style="width:18%;">Completed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="epic-name"><a href="https://findemjira.atlassian.net/browse/FPE-6439" target="_blank" style="color:inherit; text-decoration:none;">Inbounds Scorecard</a></div>
+                  <div class="epic-desc detail-col">NL scorecarding for inbounds — FE/BE, segments, filter sidebar, bulk advance</div>
+                </td>
+                <td class="detail-col" style="color:var(--muted); font-size:13px;">Recruiters can score and filter inbound applicants with NL criteria</td>
+                <td><span class="size-badge" style="color:var(--teal-light);">87</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:45%; background:#0891b2;"></div></div>
+                    <span class="progress-label">39/87 pts</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="epic-name"><a href="https://findemjira.atlassian.net/browse/FPE-6105" target="_blank" style="color:inherit; text-decoration:none;">Campaign Execution</a></div>
+                  <div class="epic-desc detail-col">Default campaign logic, branding redesign Phase 1, timestamp + activity bugs</div>
+                </td>
+                <td class="detail-col" style="color:var(--muted); font-size:13px;">Fix campaign reliability and eliminate confusing recruiter-facing state</td>
+                <td><span class="size-badge" style="color:var(--teal-light);">14</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:7%; background:#ec4899;"></div></div>
+                    <span class="progress-label">1/14 pts</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="epic-name"><a href="https://findemjira.atlassian.net/browse/FPE-6696" target="_blank" style="color:inherit; text-decoration:none;">FIA Bug Fixes</a></div>
+                  <div class="epic-desc detail-col">FIA timeout, unrealistic options, command execution, attribute ID display issues</div>
+                </td>
+                <td class="detail-col" style="color:var(--muted); font-size:13px;">FIA reliably executes commands and presents well-formed options</td>
+                <td><span class="size-badge" style="color:var(--muted);">—</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:57%; background:var(--mint);"></div></div>
+                    <span class="progress-label">4/7</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="epic-name"><a href="https://findemjira.atlassian.net/browse/FPE-6033" target="_blank" style="color:inherit; text-decoration:none;">Deliverability Protection</a></div>
+                  <div class="epic-desc detail-col">Safe Send Mode notifications, candidate skip visibility, content bounce alerts (FE+BE)</div>
+                </td>
+                <td class="detail-col" style="color:var(--muted); font-size:13px;">Recruiters understand Safe Send impacts; bounce rates down</td>
+                <td><span class="size-badge" style="color:var(--teal-light);">21</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:0%; background:#f59e0b;"></div></div>
+                    <span class="progress-label">0/21 pts</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="epic-name"><a href="https://findemjira.atlassian.net/browse/FPE-3837" target="_blank" style="color:inherit; text-decoration:none;">Campaign Management</a></div>
+                  <div class="epic-desc detail-col">Emails expired bug, task override on pending refresh, template naming, global DM template</div>
+                </td>
+                <td class="detail-col" style="color:var(--muted); font-size:13px;">Campaign creation flow works without unexpected pauses or errors</td>
+                <td><span class="size-badge" style="color:var(--teal-light);">6</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:0%; background:#f97316;"></div></div>
+                    <span class="progress-label">0/6 pts</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="epic-name"><a href="https://findemjira.atlassian.net/browse/FPE-6666" target="_blank" style="color:inherit; text-decoration:none;">Paychex Paywall</a></div>
+                  <div class="epic-desc detail-col">0-contact paywall, billing meter/usage components for sidebar + admin pages</div>
+                </td>
+                <td class="detail-col" style="color:var(--muted); font-size:13px;">Self-serve users hit paywalls and upgrade without CS intervention</td>
+                <td><span class="size-badge" style="color:var(--teal-light);">11</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:0%; background:#8b5cf6;"></div></div>
+                    <span class="progress-label">0/11 pts</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="epic-name"><a href="https://findemjira.atlassian.net/browse/FPE-5936" target="_blank" style="color:inherit; text-decoration:none;">Branding Redesign — Logo Phase 1</a></div>
+                  <div class="epic-desc detail-col">Sidebar, favicons, login page, top nav, email templates across TA, SMB, Exec, RRA, Paychex surfaces</div>
+                </td>
+                <td class="detail-col" style="color:var(--muted); font-size:13px;">Consistent new logo across all customer-facing touchpoints</td>
+                <td><span class="size-badge" style="color:var(--muted);">—</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:7%; background:var(--teal-light);"></div></div>
+                    <span class="progress-label">1/14</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="epic-name"><a href="https://findemjira.atlassian.net/browse/FPE-6322" target="_blank" style="color:inherit; text-decoration:none;">CCS: Out-of-Scope Bugs</a> <span style="font-size:10px; font-family:'DM Mono',monospace; background:rgba(239,68,68,0.15); color:#fca5a5; border:1px solid rgba(239,68,68,0.3); padding:1px 6px; border-radius:8px; vertical-align:middle;">unplanned</span></div>
+                  <div class="epic-desc detail-col">Dynamic filter mismatch, candidate count bugs, advanced engagement filters, people upload errors</div>
+                </td>
+                <td class="detail-col" style="color:var(--muted); font-size:13px;">Zero customer-visible count/state discrepancies in CRM/campaign views</td>
+                <td><span class="size-badge" style="color:var(--muted);">—</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:33%; background:var(--red);"></div></div>
+                    <span class="progress-label">2/6</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <td colspan="2" style="padding: 11px 16px; font-size:12px; color:var(--muted); font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:0.05em;">Total · 7 active epics</td>
+                <td><span class="size-badge" style="background:rgba(34,211,238,0.1); color:var(--teal-light);">139 pts</span></td>
+                <td style="padding:10px 16px; font-size:12px; color:var(--muted); font-family:'DM Mono',monospace;">40/139 pts · 29%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:var(--muted); font-family:'DM Mono',monospace;">
+          ↳ Story points live from Jira (customfield_10023). FPE-6322 has no points estimated.
+        </div>
+      </div>
+
+      <!-- TECH DEBT -->
+      <div class="sprint-section">
+        <div class="sprint-section-header">
+          <span class="sprint-section-label" style="color:var(--red);">Tech Debt</span>
+          <div class="sprint-section-line"></div>
+        </div>
+        <div class="card" style="padding:0; overflow:hidden;">
+          <table class="sprint-table">
+            <thead>
+              <tr>
+                <th>Issue</th>
+                <th>Description</th>
+                <th>Size</th>
+                <th>Completed</th>
+                <th>% of Sprint</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="epic-name">Fix SMS Slowness</div></td>
+                <td style="color:var(--muted); font-size:12px;">Latency spike in SMS delivery pipeline affecting campaign response tracking</td>
+                <td><span class="size-badge">20 hrs</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:0%; background:var(--red);"></div></div>
+                    <span class="progress-label">0%</span>
+                  </div>
+                </td>
+                <td><span class="pct-cell" style="color:#fca5a5;">5%</span></td>
+              </tr>
+              <tr>
+                <td><div class="epic-name">Search API Timeout Fix</div></td>
+                <td style="color:var(--muted); font-size:12px;">Occasional timeouts on large candidate pools (&gt;500); needs pagination fix</td>
+                <td><span class="size-badge">12 hrs</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:0%; background:var(--red);"></div></div>
+                    <span class="progress-label">0%</span>
+                  </div>
+                </td>
+                <td><span class="pct-cell" style="color:#fca5a5;">3%</span></td>
+              </tr>
+              <tr>
+                <td><div class="epic-name">Session State Memory Leak</div></td>
+                <td style="color:var(--muted); font-size:12px;">Search state not properly cleared between sessions causing stale context</td>
+                <td><span class="size-badge">8 hrs</span></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width:0%; background:var(--red);"></div></div>
+                    <span class="progress-label">0%</span>
+                  </div>
+                </td>
+                <td><span class="pct-cell" style="color:#fca5a5;">2%</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <td colspan="2" style="padding: 10px 16px; font-size:12px; color:var(--muted); font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:0.05em;">Total</td>
+                <td><span class="size-badge" style="background:rgba(239,68,68,0.2); color:#fca5a5;">40 hrs</span></td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- OTHER -->
+      <div class="sprint-section">
+        <div class="sprint-section-header">
+          <span class="sprint-section-label" style="color:var(--muted);">Other</span>
+          <div class="sprint-section-line"></div>
+        </div>
+        <div class="card" style="padding:0; overflow:hidden;">
+          <table class="sprint-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Points</th>
+                <th>% of Sprint</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="epic-name">Team+Plan</div></td>
+                <td style="color:var(--muted); font-size:12px;">Sprint ceremonies, stakeholder syncs, documentation, PM overhead</td>
+                <td><span class="size-badge">59.5</span></td>
+                <td><span class="pct-cell" style="color:var(--muted);">15.5%</span></td>
+              </tr>
+              <tr>
+                <td><div class="epic-name">Unplanned Work (Bugs)</div></td>
+                <td style="color:var(--muted); font-size:12px;">Buffer for unplanned requests, urgent escalations, and reactive bug work · 6 pts consumed of 64 allocated</td>
+                <td><span class="size-badge">64</span></td>
+                <td><span class="pct-cell" style="color:var(--red);">16.7%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── PAGE: SMALL TICKETS ── -->
+  <div class="page" id="page-tickets">
+    <div class="page-header">
+      <div class="page-tag">06 · Backlog</div>
+      <h1 class="page-title">Mercury <em>Improvements</em></h1>
+      <p class="page-desc">Ranked backlog from FPE-6672 · 25 items · sorted by rank</p>
+    </div>
+    <div class="page-body">
+
+      <!-- Priority filter buttons -->
+      <div style="display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap; align-items:center;">
+        <span style="font-size:11px; font-family:'DM Mono',monospace; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase;">Priority:</span>
+        <button onclick="filterByPriority('all')" id="pf-all" class="pf-btn" style="padding:5px 14px; border-radius:20px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); color:white; cursor:pointer; font-size:12px; font-family:'Outfit',sans-serif;">All</button>
+        <button onclick="filterByPriority('critical')" id="pf-critical" class="pf-btn" style="padding:5px 14px; border-radius:20px; border:1px solid rgba(239,68,68,0.4); background:rgba(239,68,68,0.08); color:#fca5a5; cursor:pointer; font-size:12px; font-family:'Outfit',sans-serif;">⚠️ Critical</button>
+        <button onclick="filterByPriority('high')" id="pf-high" class="pf-btn" style="padding:5px 14px; border-radius:20px; border:1px solid rgba(245,158,11,0.4); background:rgba(245,158,11,0.08); color:var(--amber); cursor:pointer; font-size:12px; font-family:'Outfit',sans-serif;">High</button>
+        <button onclick="filterByPriority('medium')" id="pf-medium" class="pf-btn" style="padding:5px 14px; border-radius:20px; border:1px solid rgba(8,145,178,0.4); background:rgba(8,145,178,0.08); color:var(--teal-light); cursor:pointer; font-size:12px; font-family:'Outfit',sans-serif;">Medium</button>
+        <button onclick="filterByPriority('low')" id="pf-low" class="pf-btn" style="padding:5px 14px; border-radius:20px; border:1px solid rgba(148,163,184,0.3); background:rgba(148,163,184,0.06); color:var(--muted); cursor:pointer; font-size:12px; font-family:'Outfit',sans-serif;">Low</button>
+        <button onclick="filterByPriority('bug')" id="pf-bug" class="pf-btn" style="padding:5px 14px; border-radius:20px; border:1px solid rgba(124,58,237,0.4); background:rgba(124,58,237,0.08); color:#a78bfa; cursor:pointer; font-size:12px; font-family:'Outfit',sans-serif;">Bugs only</button>
+      </div>
+
+      <div class="card" style="padding:0; overflow:hidden;">
+        <table class="ticket-table">
+          <thead>
+            <tr>
+              <th style="width:36px;">#</th>
+              <th style="width:110px;">Ticket</th>
+              <th>Summary</th>
+              <th style="width:80px;">Type</th>
+            </tr>
+          </thead>
+          <tbody id="backlog-body"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px; font-size:11px; font-family:'DM Mono',monospace; color:var(--muted);">
+        Source: FPE-6672 · <span id="visible-count">25</span> of 25 items · ranked order
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── PAGE: SPRINT 33 PLANNING ── -->
+  <div class="page" id="page-sprint33" style="background:#000; min-height:100vh;">
+    <div style="max-width:900px; margin:0 auto; padding:28px 40px;">
+      <div style="margin-bottom:8px;">
+        <div style="font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:#f5c518; margin-bottom:14px;">FINDEM</div>
+        <h1 style="font-family:'DM Serif Display',serif; font-size:42px; font-weight:700; color:#fff; line-height:1; margin:0 0 4px;">Sprint 32→Sprint 33</h1>
+        <div style="font-family:'DM Mono',monospace; font-size:12px; color:rgba(255,255,255,0.4); letter-spacing:0.05em;">Carrying over · Completing · Starting</div>
+      </div>
+      <div style="display:flex; gap:20px; margin:16px 0 24px; font-family:'DM Mono',monospace; font-size:11px;">
+        <div style="display:flex; align-items:center; gap:7px;"><span style="width:10px; height:10px; border-radius:50%; background:#4ade80; display:inline-block;"></span><span style="color:rgba(255,255,255,0.5);">On Track</span></div>
+        <div style="display:flex; align-items:center; gap:7px;"><span style="width:10px; height:10px; border-radius:50%; background:#f87171; display:inline-block;"></span><span style="color:rgba(255,255,255,0.5);">Delayed</span></div>
+        <div style="display:flex; align-items:center; gap:7px;"><span style="width:10px; height:10px; border-radius:50%; border:2px solid rgba(255,255,255,0.4); display:inline-block; box-sizing:border-box;"></span><span style="color:rgba(255,255,255,0.5);">Planned</span></div>
+      </div>
+      <div style="margin-bottom:24px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;"><span style="font-size:20px;">⚡</span><h2 style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:700; color:#f5c518; margin:0;">Speed</h2></div>
+        <table class="s33-table"><thead><tr><th class="col-item"></th><th class="col-size">Size</th><th class="col-sprint">Sprint 32</th><th class="col-sprint">Sprint 33</th></tr></thead><tbody>
+          <tr><td class="col-item">Improve Shortlist API to &lt;500ms Response time</td><td class="col-size"><span class="s33-size s33-m">M</span></td><td class="col-sprint"><span class="s33-dot-green"></span></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item">Build Telemetry for CoPilot</td><td class="col-size"><span class="s33-size s33-s">S</span></td><td class="col-sprint"><span class="s33-dot-green"></span></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item">Top 3 ATSes sync automatically</td><td class="col-size"><span class="s33-size s33-m">M</span></td><td class="col-sprint"><span class="s33-dot-green"></span></td><td class="col-sprint"></td></tr>
+        </tbody></table>
+      </div>
+      <div style="margin-bottom:24px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;"><span style="font-size:20px;">⚡</span><h2 style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:700; color:#f5c518; margin:0;">Usability</h2></div>
+        <table class="s33-table"><thead><tr><th class="col-item"></th><th class="col-size">Size</th><th class="col-sprint">Sprint 32</th><th class="col-sprint">Sprint 33</th></tr></thead><tbody>
+          <tr><td class="col-item">Homepage — In QA</td><td class="col-size"><span class="s33-size s33-l">L</span></td><td class="col-sprint"><span class="s33-dot-green"></span></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item">Inbounds — In QA</td><td class="col-size"><span class="s33-size s33-l">L</span></td><td class="col-sprint"><span class="s33-dot-green"></span></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item">Shortlist — Begin</td><td class="col-size"><span class="s33-size s33-l">L</span></td><td class="col-sprint"></td><td class="col-sprint"><span class="s33-dot-hollow"></span></td></tr>
+          <tr><td class="col-item">Fia Search — Beta Bugs</td><td class="col-size"><span class="s33-size s33-m">M</span></td><td class="col-sprint"><span class="s33-dot-red"></span></td><td class="col-sprint"><span class="s33-dot-hollow"></span></td></tr>
+          <tr><td class="col-item">Fia — Inbounds</td><td class="col-size"><span class="s33-size s33-m">M</span></td><td class="col-sprint"></td><td class="col-sprint"><span class="s33-dot-hollow"></span></td></tr>
+        </tbody></table>
+      </div>
+      <div style="margin-bottom:24px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;"><span style="font-size:20px;">🐛</span><h2 style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:700; color:#f5c518; margin:0;">Customer Pain Points</h2></div>
+        <table class="s33-table"><thead><tr><th class="col-item"></th><th class="col-size">Size</th><th class="col-sprint">Sprint 32</th><th class="col-sprint">Sprint 33</th></tr></thead><tbody>
+          <tr><td class="col-item">Sailpoint — Contact Info Refresh</td><td class="col-size"><span class="s33-size s33-m">M</span></td><td class="col-sprint"><span class="s33-dot-green"></span></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item">Boolean Search — Input Validation</td><td class="col-size"><span class="s33-size s33-m">M</span></td><td class="col-sprint"><span class="s33-dot-green"></span></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item">Allow Sharing of ATS/CRM Candidates (No Pub Profile)</td><td class="col-size"><span class="s33-size s33-m">M</span></td><td class="col-sprint"><span class="s33-dot-green"></span></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item">Unblock Large Talent Communities <span style="font-size:12px;font-family:'DM Mono',monospace;color:rgba(255,255,255,0.4);">(1 of 2 sprints)</span></td><td class="col-size"><span class="s33-size s33-l">L</span></td><td class="col-sprint"></td><td class="col-sprint"><span class="s33-dot-hollow"></span></td></tr>
+          <tr><td class="col-item">Campaign Monitoring</td><td class="col-size"><span class="s33-size s33-m">M</span></td><td class="col-sprint"></td><td class="col-sprint"><span class="s33-dot-hollow"></span></td></tr>
+        </tbody></table>
+      </div>
+      <div style="margin-bottom:24px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;"><span style="font-size:20px;">🪄</span><h2 style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:700; color:#f5c518; margin:0;">Mercury Bugs</h2></div>
+        <table class="s33-table"><thead><tr><th class="col-item"></th><th class="col-size">Size</th><th class="col-sprint">Sprint 32</th><th class="col-sprint">Sprint 33</th></tr></thead><tbody>
+          <tr><td colspan="4" style="padding:8px 0 4px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;">Mercury Backlog</td></tr>
+          <tr><td class="col-item" style="color:rgba(255,255,255,0.45);">Candidate Shown as In Progress when Campaign is Not Active</td><td class="col-size"><span class="s33-size s33-s">S</span></td><td class="col-sprint"></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item" style="color:rgba(255,255,255,0.45);">Alumni Tab Shows 0 Results because of Filtered Out</td><td class="col-size"><span class="s33-size s33-s">S</span></td><td class="col-sprint"></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item" style="color:rgba(255,255,255,0.45);">Copilot Number Spins Forever</td><td class="col-size"><span class="s33-size s33-s">S</span></td><td class="col-sprint"></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item" style="color:rgba(255,255,255,0.45);">Remove Ability to Add to Talent Community from CRM</td><td class="col-size"><span class="s33-size s33-s">S</span></td><td class="col-sprint"></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item" style="color:rgba(255,255,255,0.45);">Trim Extra Spaces in CRM Custom Field Values</td><td class="col-size"><span class="s33-size s33-s">S</span></td><td class="col-sprint"></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item" style="color:rgba(255,255,255,0.45);">Manually Changing Candidate Response via Campaign</td><td class="col-size"><span class="s33-size s33-s">S</span></td><td class="col-sprint"></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item" style="color:rgba(255,255,255,0.45);">Search Creation Telemetry Missing Searches</td><td class="col-size"><span class="s33-size s33-s">S</span></td><td class="col-sprint"></td><td class="col-sprint"></td></tr>
+          <tr><td class="col-item" style="color:rgba(255,255,255,0.45);">Profiles Failing Match Criteria in Top Sorting Studio</td><td class="col-size"><span class="s33-size s33-s">S</span></td><td class="col-sprint"></td><td class="col-sprint"></td></tr>
+        </tbody></table>
+      </div>
+      <div style="margin-bottom:24px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;"><h2 style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:700; color:#f5c518; margin:0;">Other</h2></div>
+        <table class="s33-table"><thead><tr><th class="col-item"></th><th class="col-size">Size</th><th class="col-sprint">Sprint 32</th><th class="col-sprint">Sprint 33</th></tr></thead><tbody>
+          <tr><td class="col-item">Logo Work <span style="font-size:12px;font-family:'DM Mono',monospace;color:rgba(255,255,255,0.4);">— spread across 2 sprints</span></td><td class="col-size"><span class="s33-size s33-m">M</span></td><td class="col-sprint"><span class="s33-dot-green"></span></td><td class="col-sprint"><span class="s33-dot-hollow"></span></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── PAGE: ARCHIVE PLACEHOLDER ── -->
+  <div class="page" id="page-archive-placeholder">
+    <div class="page-header">
+      <div class="page-tag" style="color:var(--muted);">Archive</div>
+      <h1 class="page-title" style="opacity:0.5;">Nothing here <em>yet</em></h1>
+      <p class="page-desc" style="opacity:0.5;">When you move Sprint 31 or the March Roadmap to archive, they'll live here — visible but out of the way.</p>
+    </div>
+    <div class="page-body">
+      <div style="display:flex; align-items:center; justify-content:center; height:200px; color:var(--muted); font-size:13px; font-family:'DM Mono',monospace; opacity:0.4; border: 1px dashed rgba(255,255,255,0.1); border-radius:8px;">
+        Archived pages will appear here
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // FPE-6672 backlog — ranked order from Jira (ORDER BY rank ASC)
+  const backlog = [
+    { rank:1,  key:"FPE-6676", type:"Story", priority:"critical", title:"[Performance] Shortlist API Improvements" },
+    { rank:2,  key:"FPE-6674", type:"Story", priority:"critical", title:"[Performance] Copilot Run Flow Performance" },
+    { rank:3,  key:"FPE-6790", type:"Story", priority:"critical", title:"Sorting Studio Bugs" },
+    { rank:4,  key:"FPE-6659", type:"Story", priority:"critical", title:"Boolean Search - Input Validation" },
+    { rank:5,  key:"FPE-6658", type:"Story", priority:"critical", title:"[Sentinel One] Signature add-ons to campaigns" },
+    { rank:6,  key:"FPE-6656", type:"Story", priority:"critical", title:"Allow Sharing of ATS/CRM Candidates (No Pub Profile)" },
+    { rank:7,  key:"FPE-6655", type:"Story", priority:"critical", title:"Shift + F Improvements" },
+    { rank:8,  key:"FPE-6690", type:"Story", priority:"high",     title:"Workday Admin — deep link URL self-service setting" },
+    { rank:9,  key:"FPE-6673", type:"Story", priority:"high",     title:"CRM Upload Enhancements (LI template + Getro)" },
+    { rank:10, key:"FPE-6654", type:"Story", priority:"high",     title:"Log Rejection Email content in interactions" },
+    { rank:11, key:"FPE-6691", type:"Story", priority:"medium",   title:"Interactions Enhancement — clarify 'view email' affordance" },
+    { rank:12, key:"FPE-6692", type:"Story", priority:"medium",   title:"MFA login page copy changes" },
+    { rank:13, key:"FPE-6782", type:"Bug",   priority:"medium",   title:"Trim extra spaces in CRM custom field values" },
+    { rank:14, key:"FPE-6778", type:"Bug",   priority:"high",     title:"[Add Custom Insight] Creation/deletion not reflecting immediately" },
+    { rank:15, key:"FPE-6688", type:"Bug",   priority:"high",     title:"Horizontal scrolling improvements for table" },
+    { rank:16, key:"FPE-6687", type:"Story", priority:"high",     title:"External Job Board URL Settings — ATS + career site conflict fix" },
+    { rank:17, key:"FPE-6675", type:"Story", priority:"low",      title:"Add Spell Check Functionality to Campaign Editors" },
+    { rank:18, key:"FPE-6678", type:"Story", priority:"high",     title:"[SentinelOne] Clone Talent Pool/Community — Candidate Migration" },
+    { rank:19, key:"FPE-6679", type:"Bug",   priority:"medium",   title:"Missing Validation for Re-Exporting Candidate via More (…) → ATS" },
+    { rank:20, key:"FPE-6680", type:"Story", priority:"medium",   title:"[KIPP NORCAL] Increase bulk candidate selection from 5k to 20k+" },
+    { rank:21, key:"FPE-6681", type:"Story", priority:"low",      title:"[FR] Popup notification when adding opted-out email address" },
+    { rank:22, key:"FPE-6682", type:"Story", priority:"low",      title:"[Box] Add ATS Dept/Recruiter filters to Search and CRM" },
+    { rank:23, key:"FPE-6683", type:"Story", priority:"low",      title:"Support opening EP of viewed profile from different tab/outdated search" },
+    { rank:24, key:"FPE-6684", type:"Story", priority:"low",      title:"[Meltwater] Rejection emails after Findem rejection → populate ATS" },
+    { rank:25, key:"FPE-6685", type:"Story", priority:"medium",   title:"Make Industry an enum selector, not freeform keyword search" },
+  ];
+
+  const PRIORITY_META = {
+    critical: { label:"⚠️ Critical", color:"#fca5a5", bg:"rgba(239,68,68,0.12)", border:"rgba(239,68,68,0.3)" },
+    high:     { label:"High",        color:"#fbbf24", bg:"rgba(245,158,11,0.12)", border:"rgba(245,158,11,0.3)" },
+    medium:   { label:"Medium",      color:"#67e8f9", bg:"rgba(8,145,178,0.12)",  border:"rgba(8,145,178,0.3)" },
+    low:      { label:"Low",         color:"#94a3b8", bg:"rgba(148,163,184,0.1)", border:"rgba(148,163,184,0.2)" },
+  };
+
+  function backlogRowHTML(t) {
+    const p = PRIORITY_META[t.priority];
+    const typeColor = t.type === 'Bug' ? '#c084fc' : 'var(--teal-light)';
+    const typeBg = t.type === 'Bug' ? 'rgba(192,132,252,0.1)' : 'rgba(34,211,238,0.1)';
+    const jiraUrl = `https://findemjira.atlassian.net/browse/${t.key}`;
+    return `<tr>
+      <td style="font-size:12px; color:var(--muted); font-family:'DM Mono',monospace; text-align:center;">${t.rank}</td>
+      <td><a href="${jiraUrl}" target="_blank" style="font-family:'DM Mono',monospace; font-size:11px; color:var(--teal-light); text-decoration:none; opacity:0.8;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.8">${t.key}</a></td>
+      <td style="font-size:13px;">${t.title}</td>
+      <td><span style="font-size:11px; font-family:'DM Mono',monospace; color:${typeColor}; background:${typeBg}; padding:2px 7px; border-radius:4px;">${t.type}</span></td>
+    </tr>`;
+  }
+
+  function filterByPriority(p) {
+    const filtered = p === 'all' ? backlog
+      : p === 'bug' ? backlog.filter(t => t.type === 'Bug')
+      : backlog.filter(t => t.priority === p);
+    document.getElementById('backlog-body').innerHTML = filtered.map(backlogRowHTML).join('');
+    document.getElementById('visible-count').textContent = filtered.length;
+    document.querySelectorAll('.pf-btn').forEach(b => b.style.fontWeight = 'normal');
+    document.getElementById('pf-' + p).style.fontWeight = '700';
+  }
+
+  filterByPriority('all');
+
+  function toggleHorizonExec() {
+    const grid = document.getElementById('horizon-grid');
+    const btn = document.getElementById('horizon-exec-toggle');
+    grid.classList.toggle('horizon-exec-mode');
+    btn.classList.toggle('active');
+  }
+
+  function showPage(event, id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+
+<style>
+  .exec-mode .detail-col { display: none !important; }
+  #horizon-exec-toggle.active {
+    background: rgba(34,211,238,0.12) !important;
+    border-color: rgba(34,211,238,0.4) !important;
+    color: var(--teal-light) !important;
+  }
+  #horizon-grid.horizon-exec-mode .horizon-bullets { display: none !important; }
+  #horizon-grid.horizon-exec-mode .horizon-item { min-height: 0 !important; padding: 10px 14px !important; }
+
+  /* Months page exec mode — hide bullets, keep size circles */
+  #page-months.months-exec-mode .horizon-bullets { display: none !important; }
+  #page-months.months-exec-mode .month-item { padding-bottom: 8px; }
+  #page-months.months-exec-mode .month-tag { margin-bottom: 2px; }
+  #page-months.months-exec-mode .size-circle { display: inline-flex !important; }
+  #months-exec-toggle.active {
+    background: rgba(34,211,238,0.12) !important;
+    border-color: rgba(34,211,238,0.4) !important;
+    color: var(--teal-light) !important;
+  }
+</style>
+<script>
+  function toggleExecMode() {
+    const btn = document.getElementById('exec-toggle');
+    const label = document.getElementById('exec-label');
+    const page = document.getElementById('page-sprint');
+    const isExec = page.classList.toggle('exec-mode');
+    btn.classList.toggle('active', isExec);
+    label.textContent = isExec ? 'Detail' : 'Exec';
+    btn.title = isExec ? 'Detail mode — show descriptions' : 'Exec mode — hide details';
+  }
+
+  function toggleMonthsExec() {
+    const btn = document.getElementById('months-exec-toggle');
+    const label = document.getElementById('months-exec-label');
+    const page = document.getElementById('page-months');
+    const isExec = page.classList.toggle('months-exec-mode');
+    btn.classList.toggle('active', isExec);
+    label.textContent = isExec ? 'Detail' : 'Exec';
+    btn.title = isExec ? 'Detail mode — show bullets' : 'Exec mode — hide bullets';
+    // reset hover style when active
+    btn.style.background = isExec ? '' : 'rgba(255,255,255,0.06)';
+    btn.style.color = isExec ? '' : 'var(--muted)';
+  }
+</script>
+</body>
+</html>
